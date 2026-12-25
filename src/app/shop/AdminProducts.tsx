@@ -68,19 +68,19 @@ export function Products({ laptops, categories, run, ask, initialStatus }: Store
 
   return (
     <>
-      <div className="ad-title">
+      <div className="adm-title">
         <h1>Products</h1>
-        <a className="ad-btn ad-btn-primary" href="#/admin/products/new">Add laptop</a>
+        <a className="adm-btn adm-btn-primary" href="#/admin/products/new">Add laptop</a>
       </div>
-      <div className="ad-toolbar">
-        <div className="ad-tabs" role="group" aria-label="Status">
+      <div className="adm-toolbar">
+        <div className="adm-tabs" role="group" aria-label="Status">
           {["", ...Object.keys(STATUS_NAMES)].map((value) => (
             <button key={value} type="button" aria-pressed={status === value} onClick={() => { setFilter(value); setPicked([]); }}>
               {value ? STATUS_NAMES[value as Status] : "All"} <span>{count(value)}</span>
             </button>
           ))}
         </div>
-        <label className="ad-search">
+        <label className="adm-search">
           <Search size={16} />
           <input type="search" aria-label="Search products" placeholder="Search" value={query} onChange={(e) => setQuery(e.target.value)} />
         </label>
@@ -89,26 +89,26 @@ export function Products({ laptops, categories, run, ask, initialStatus }: Store
         <Dropdown label="Sort" value={sort} onChange={(value) => setSort(value as keyof typeof SORTS)}
           options={Object.entries(SORTS).map(([value, s]) => ({ value, label: s.label }))} />
       </div>
-      <section className="ad-card ad-list">
+      <section className="adm-card adm-list">
         {selected.length > 0 && (
-          <div className="ad-bulk">
+          <div className="adm-bulk">
             <b>{selected.length} selected</b>
             {(Object.keys(STATUS_NAMES) as Status[]).map((value) => (
-              <button key={value} type="button" className="ad-btn" onClick={() => each((l) => setStatus(l.id, value), `Marked ${STATUS_NAMES[value].toLowerCase()}`)}>
+              <button key={value} type="button" className="adm-btn" onClick={() => each((l) => setStatus(l.id, value), `Marked ${STATUS_NAMES[value].toLowerCase()}`)}>
                 Mark {STATUS_NAMES[value].toLowerCase()}
               </button>
             ))}
-            <button type="button" className="ad-btn ad-btn-danger" onClick={() => remove(selected)}>Delete</button>
+            <button type="button" className="adm-btn adm-btn-danger" onClick={() => remove(selected)}>Delete</button>
           </div>
         )}
-        <table className="ad-table">
+        <table className="adm-table">
           <thead>
             <tr>
-              <th className="ad-pick">
+              <th className="adm-pick">
                 <input type="checkbox" aria-label="Select all" checked={allPicked} onChange={() => setPicked(allPicked ? [] : shown.map((l) => l.id))} />
               </th>
               <th>Product</th>
-              <th className="ad-category">Category</th>
+              <th className="adm-category">Category</th>
               <th>Price</th>
               <th>Status</th>
               <th><span className="sr-only">Actions</span></th>
@@ -116,12 +116,12 @@ export function Products({ laptops, categories, run, ask, initialStatus }: Store
           </thead>
           <tbody>
             {shown.map((l) => (
-              <tr key={l.id} className={picked.includes(l.id) ? "ad-picked" : ""}>
-                <td className="ad-pick">
+              <tr key={l.id} className={picked.includes(l.id) ? "adm-picked" : ""}>
+                <td className="adm-pick">
                   <input type="checkbox" aria-label={`Select ${l.title}`} checked={picked.includes(l.id)}
                     onChange={() => setPicked((ids) => (ids.includes(l.id) ? ids.filter((id) => id !== l.id) : [...ids, l.id]))} />
                 </td>
-                <td className="ad-name">
+                <td className="adm-name">
                   <a href={`#/admin/products/${l.id}`}>
                     <Thumb laptop={l} />
                     <span>
@@ -130,25 +130,25 @@ export function Products({ laptops, categories, run, ask, initialStatus }: Store
                     </span>
                   </a>
                 </td>
-                <td className="ad-category">{categoryName(categories, l.categoryId)}</td>
-                <td className="ad-price">
-                  {l.price ? rupees(l.price) : <span className="ad-warn">No price</span>}
+                <td className="adm-category">{categoryName(categories, l.categoryId)}</td>
+                <td className="adm-price">
+                  {l.price ? rupees(l.price) : <span className="adm-warn">No price</span>}
                   {l.originalPrice ? <s>{rupees(l.originalPrice)}</s> : null}
                 </td>
-                <td className="ad-state">
-                  <Dropdown className={`ad-badge ad-badge-${l.status}`} label={`Status of ${l.title}`} value={l.status} options={STATUS_OPTIONS}
+                <td className="adm-state">
+                  <Dropdown className={`adm-badge adm-badge-${l.status}`} label={`Status of ${l.title}`} value={l.status} options={STATUS_OPTIONS}
                     onChange={(value) => run(() => setStatus(l.id, value as Status), "Status updated")} />
                 </td>
-                <td className="ad-actions">
-                  <details className="ad-menu" name="product-menu">
-                    <summary className="ad-icon" aria-label={`Actions for ${l.title}`}><MoreHorizontal size={18} /></summary>
+                <td className="adm-actions">
+                  <details className="adm-menu" name="product-menu">
+                    <summary className="adm-icon" aria-label={`Actions for ${l.title}`}><MoreHorizontal size={18} /></summary>
                     <div>
                       <a href={`#/admin/products/${l.id}`}>Edit</a>
                       <button type="button" onClick={(e) => {
                         close(e.currentTarget);
                         run(() => api(`/admin/products/${l.id}`, { method: "PUT", body: body(l, { featured: !l.featured }) }), l.featured ? "No longer shown first" : "Shown first in store");
                       }}>{l.featured ? "Stop showing first" : "Show first in store"}</button>
-                      <button type="button" className="ad-btn-danger" onClick={(e) => { close(e.currentTarget); remove([l]); }}>Delete</button>
+                      <button type="button" className="adm-btn-danger" onClick={(e) => { close(e.currentTarget); remove([l]); }}>Delete</button>
                     </div>
                   </details>
                 </td>
@@ -156,7 +156,7 @@ export function Products({ laptops, categories, run, ask, initialStatus }: Store
             ))}
           </tbody>
         </table>
-        {!shown.length && <p className="ad-empty">{laptops.length ? "No laptops match these filters." : "No laptops yet. Add your first one."}</p>}
+        {!shown.length && <p className="adm-empty">{laptops.length ? "No laptops match these filters." : "No laptops yet. Add your first one."}</p>}
       </section>
     </>
   );

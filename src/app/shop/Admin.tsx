@@ -30,17 +30,17 @@ function Login({ onDone }: { onDone: () => void }) {
     }
   };
   return (
-    <div className="ad ad-center">
-      <form className="ad-card ad-login" onSubmit={submit}>
+    <div className="adm adm-center">
+      <form className="adm-card adm-login" onSubmit={submit}>
         <img src={logo} alt="Mr.Fone" />
         <h1>Store admin</h1>
         <label>
           Password
           <input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} autoFocus />
         </label>
-        {error && <p className="ad-error" role="alert">{error}</p>}
-        <button className="ad-btn ad-btn-primary" type="submit">Sign in</button>
-        <a className="ad-back" href="#">← Back to website</a>
+        {error && <p className="adm-error" role="alert">{error}</p>}
+        <button className="adm-btn adm-btn-primary" type="submit">Sign in</button>
+        <a className="adm-back" href="#">← Back to website</a>
       </form>
     </div>
   );
@@ -52,12 +52,12 @@ function Confirm({ question }: { question: Question }) {
     dialog.current?.showModal();
   }, []);
   return (
-    <dialog ref={dialog} className="ad-dialog" onCancel={() => question.answer(false)}>
+    <dialog ref={dialog} className="adm-dialog" onCancel={() => question.answer(false)}>
       <h2>{question.title}</h2>
       <p>{question.body}</p>
       <div>
-        <button type="button" className="ad-btn" onClick={() => question.answer(false)}>Cancel</button>
-        <button type="button" className="ad-btn ad-btn-danger-solid" onClick={() => question.answer(true)}>{question.confirm}</button>
+        <button type="button" className="adm-btn" onClick={() => question.answer(false)}>Cancel</button>
+        <button type="button" className="adm-btn adm-btn-danger-solid" onClick={() => question.answer(true)}>{question.confirm}</button>
       </div>
     </dialog>
   );
@@ -151,7 +151,7 @@ export default function Admin() {
   };
 
   if (signedIn === false) return <Login onDone={load} />;
-  if (signedIn === null) return <div className="ad ad-center"><p className="ad-empty">{loadError || "Loading…"}</p></div>;
+  if (signedIn === null) return <div className="adm adm-center"><p className="adm-empty">{loadError || "Loading…"}</p></div>;
 
   const store: Store = { laptops, categories, brands, storage, run, ask };
   const [path, search = ""] = hash.replace(/^#\/admin\/?/, "").split("?");
@@ -169,9 +169,7 @@ export default function Admin() {
       <Editor
         key={id}
         initial={initial}
-        categories={categories}
         brands={brands}
-        run={run}
         onDirty={onDirty}
         onSaved={async () => {
           await load();
@@ -189,9 +187,9 @@ export default function Admin() {
   }
 
   return (
-    <div className="ad" onClickCapture={guard}>
-      <header className="ad-top">
-        <a className="ad-brand" href="#/admin"><img src={logo} alt="Mr.Fone admin" /></a>
+    <div className="adm" onClickCapture={guard}>
+      <header className="adm-top">
+        <a className="adm-brand" href="#/admin"><img src={logo} alt="Mr.Fone admin" /></a>
         <nav aria-label="Admin">
           {NAV.map(({ href, label }) => (
             <a key={href} href={href} aria-current={current === href ? "page" : undefined}>{label}</a>
@@ -199,7 +197,7 @@ export default function Admin() {
           <a href="#/offers">View store <ExternalLink size={14} /></a>
         </nav>
         {/* Keyed by address so an open menu closes after picking from it. */}
-        <details className="ad-menu ad-alerts" key={`alerts${hash}`}>
+        <details className="adm-menu adm-alerts" key={`alerts${hash}`}>
           <summary aria-label={`${attention.length} listings need attention`}>
             <Bell size={20} />
             {attention.length > 0 && <i />}
@@ -212,21 +210,21 @@ export default function Admin() {
                 <span>
                   {l.title}
                   <small>{missing(l).length ? `Missing ${missing(l).join(", ")}` : "Details complete"}</small>
-                  {l.notes && <small className="ad-warn">{l.notes}</small>}
+                  {l.notes && <small className="adm-warn">{l.notes}</small>}
                 </span>
               </a>
             ))}
-            {!attention.length && <p className="ad-hint">Every listing is complete.</p>}
+            {!attention.length && <p className="adm-hint">Every listing is complete.</p>}
           </div>
         </details>
-        <details className="ad-menu ad-user" key={`user${hash}`}>
+        <details className="adm-menu adm-user" key={`user${hash}`}>
           <summary>
-            <span className="ad-avatar">M</span>
+            <span className="adm-avatar">M</span>
             <span>Mr.Fone<small>Admin</small></span>
             <ChevronDown size={16} />
           </summary>
           <div>
-            <p className="ad-hint">Photos are saved on {storage}.</p>
+            <p className="adm-hint">Photos are saved on {storage}.</p>
             <button type="button" onClick={async () => {
               if (dirty.current && !(await ask({ title: "Discard changes?", body: "Your changes to this laptop are not saved.", confirm: "Sign out" }))) return;
               dirty.current = false;
@@ -236,9 +234,9 @@ export default function Admin() {
           </div>
         </details>
       </header>
-      <main className="ad-main">{page}</main>
+      <main className="adm-main">{page}</main>
       {notice && (
-        <div className={`ad-toast${notice.bad ? " ad-toast-bad" : ""}`} role={notice.bad ? "alert" : "status"}>
+        <div className={`adm-toast${notice.bad ? " adm-toast-bad" : ""}`} role={notice.bad ? "alert" : "status"}>
           {notice.text}
           {notice.bad && <button type="button" aria-label="Dismiss" onClick={() => setNotice(null)}>✕</button>}
         </div>

@@ -13,16 +13,16 @@ function Card({ kind, category, items, run, ask }: { kind: Kind; category: Categ
   const Saved = kind.one[0].toUpperCase() + kind.one.slice(1);
   const live = items.filter((l) => l.status === "available");
   return (
-    <li className="ad-card">
+    <li className="adm-card">
       {name === null ? (
         <>
           <header>
             <h2>{category.name}</h2>
-            <details className="ad-menu" name="list-menu">
-              <summary className="ad-icon" aria-label={`Actions for ${category.name}`}><MoreHorizontal size={18} /></summary>
+            <details className="adm-menu" name="list-menu">
+              <summary className="adm-icon" aria-label={`Actions for ${category.name}`}><MoreHorizontal size={18} /></summary>
               <div>
                 <button type="button" onClick={(e) => { e.currentTarget.closest("details")!.open = false; setName(category.name); }}>Rename</button>
-                <button type="button" className="ad-btn-danger" onClick={async (e) => {
+                <button type="button" className="adm-btn-danger" onClick={async (e) => {
                   e.currentTarget.closest("details")!.open = false;
                   if (await ask({ title: `Delete "${category.name}"?`, body: `Its laptops stay, without a ${kind.one}.`, confirm: "Delete" }))
                     run(() => api(path, { method: "DELETE" }), `${Saved} deleted`);
@@ -31,23 +31,23 @@ function Card({ kind, category, items, run, ask }: { kind: Kind; category: Categ
             </details>
           </header>
           <p>{items.length} {items.length === 1 ? "laptop" : "laptops"} · {live.length} live</p>
-          <div className="ad-stack-thumbs">
+          <div className="adm-stack-thumbs">
             {items.slice(0, 4).map((l) => (
               <a key={l.id} href={`#/admin/products/${l.id}`} title={l.title} aria-label={l.title}><Thumb laptop={l} /></a>
             ))}
-            {!items.length && <span className="ad-hint">Empty</span>}
+            {!items.length && <span className="adm-hint">Empty</span>}
           </div>
           <strong>{rupees(live.reduce((sum, l) => sum + (l.price ?? 0), 0))}<small>live stock</small></strong>
         </>
       ) : (
-        <form className="ad-rename" onSubmit={async (e) => {
+        <form className="adm-rename" onSubmit={async (e) => {
           e.preventDefault();
           if (await run(() => api(path, { method: "PUT", body: { name } }), `${Saved} renamed`)) setName(null);
         }}>
           <input aria-label={`${Saved} name`} value={name} onChange={(e) => setName(e.target.value)} autoFocus />
           <div>
-            <button type="submit" className="ad-btn ad-btn-primary">Save</button>
-            <button type="button" className="ad-btn" onClick={() => setName(null)}>Cancel</button>
+            <button type="submit" className="adm-btn adm-btn-primary">Save</button>
+            <button type="button" className="adm-btn" onClick={() => setName(null)}>Cancel</button>
           </div>
         </form>
       )}
@@ -63,24 +63,24 @@ function Section({ kind, list, itemsOf, run, ask }: {
   const [name, setName] = useState("");
   const Heading = kind === CATEGORY ? "h1" : "h2";
   return (
-    <section className="ad-listing">
-      <div className="ad-title">
+    <section className="adm-listing">
+      <div className="adm-title">
         <Heading>{kind.title}</Heading>
-        <form className="ad-add" onSubmit={async (e) => {
+        <form className="adm-add" onSubmit={async (e) => {
           e.preventDefault();
           const added = await run(() => api(`/admin/${kind.path}`, { method: "POST", body: { name } }), "Added");
           if (added) setName("");
         }}>
           <input aria-label={`New ${kind.one}`} placeholder={`New ${kind.one}`} value={name} onChange={(e) => setName(e.target.value)} />
-          <button type="submit" className="ad-btn ad-btn-primary"><Plus size={15} />Add</button>
+          <button type="submit" className="adm-btn adm-btn-primary"><Plus size={15} />Add</button>
         </form>
       </div>
-      <ul className="ad-cats">
+      <ul className="adm-cats">
         {list.map((entry) => (
           <Card key={entry.id} kind={kind} category={entry} items={itemsOf(entry)} run={run} ask={ask} />
         ))}
       </ul>
-      {!list.length && <p className="ad-empty">No {kind.title.toLowerCase()} yet.</p>}
+      {!list.length && <p className="adm-empty">No {kind.title.toLowerCase()} yet.</p>}
     </section>
   );
 }

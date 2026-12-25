@@ -9,5 +9,5 @@ button.dd:focus-visible { outline: 2px solid #0f172a; outline-offset: 2px; }
 .dd-item[data-highlighted] { background: #f1f5f9; }
 .dd-item[data-state="checked"] { font-weight: 700; }
 /* Status dropdowns are coloured like their badge. */
-button.dd.ad-badge { border: 0; padding: 6px 10px; gap: 6px; font-size: 12px; font-weight: 600; }
-button.dd.ad-badge svg { color: inherit; }
+button.dd.adm-badge { border: 0; padding: 6px 10px; gap: 6px; font-size: 12px; font-weight: 600; }
+button.dd.adm-badge svg { color: inherit; }

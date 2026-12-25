@@ -36,9 +36,9 @@ export function missing(laptop: Laptop) {
 }
 
 export function Thumb({ laptop }: { laptop: Laptop }) {
-  return laptop.images[0] ? <img className="ad-thumb" src={laptop.images[0].url} alt="" /> : <span className="ad-thumb" />;
+  return laptop.images[0] ? <img className="adm-thumb" src={laptop.images[0].url} alt="" /> : <span className="adm-thumb" />;
 }
 
 export function Badge({ status }: { status: Status }) {
-  return <span className={`ad-badge ad-badge-${status}`}>{STATUS_NAMES[status]}</span>;
+  return <span className={`adm-badge adm-badge-${status}`}>{STATUS_NAMES[status]}</span>;
 }

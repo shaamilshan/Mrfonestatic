@@ -108,7 +108,7 @@ export function Listing() {
     <>
       <div className="shop-toolbar">
         <div className="shop-tabs" role="group" aria-label="Category">
-          {[{ id: "", name: "All" }, ...used].map((category) => (
+          {(used.length ? [{ id: "", name: "All" }, ...used] : []).map((category) => (
             <button
               key={category.id}
               type="button"
