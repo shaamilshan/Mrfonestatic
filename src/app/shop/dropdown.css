@@ -1,0 +1,13 @@
+button.dd { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff; color: #0f172a; border: 1px solid #e2e8f0; border-radius: 100px; padding: 9px 14px; font: 500 13px 'Inter', sans-serif; white-space: nowrap; cursor: pointer; }
+button.dd:hover { border-color: #cbd5e1; }
+button.dd[data-state="open"] { border-color: #0f172a; }
+button.dd[data-state="open"] svg { transform: rotate(180deg); }
+button.dd svg { color: #64748b; flex: none; }
+button.dd:focus-visible { outline: 2px solid #0f172a; outline-offset: 2px; }
+.dd-menu { z-index: 60; min-width: var(--radix-select-trigger-width); max-height: min(320px, var(--radix-select-content-available-height)); overflow: hidden; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16); padding: 6px; font: 500 13.5px 'Inter', sans-serif; color: #0f172a; }
+.dd-item { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 9px 12px; border-radius: 10px; cursor: pointer; outline: 0; white-space: nowrap; }
+.dd-item[data-highlighted] { background: #f1f5f9; }
+.dd-item[data-state="checked"] { font-weight: 700; }
+/* Status dropdowns are coloured like their badge. */
+button.dd.ad-badge { border: 0; padding: 6px 10px; gap: 6px; font-size: 12px; font-weight: 600; }
+button.dd.ad-badge svg { color: inherit; }

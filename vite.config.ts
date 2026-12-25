@@ -24,6 +24,13 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  server: {
+    // The laptop shop backend (server/) runs next to Vite.
+    proxy: {
+      '/api': 'http://127.0.0.1:4000',
+      '/uploads': 'http://127.0.0.1:4000',
+    },
+  },
   resolve: {
     alias: {
       // Alias @ to the src directory

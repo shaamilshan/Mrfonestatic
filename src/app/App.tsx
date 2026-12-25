@@ -1,7 +1,11 @@
-import { useState, useEffect, useRef, ReactNode } from "react";
+import { useState, useEffect, useRef, lazy, Suspense, ReactNode } from "react";
 import "../styles/fonts.css";
 import "../styles/mrfone.css";
+import { OfferPopup, OfferBanner, OffersPage, OFFERS_HASH } from "./components/LaptopOffer";
 import LogoImg from "../assets/Logo.png";
+
+// The admin panel is only downloaded when someone opens #/admin.
+const Admin = lazy(() => import("./shop/Admin"));
 import HeroImg from "../assets/shop-images/counter-wide.jpeg";
 import StoreImg1 from "../assets/shop-images/counter.jpeg";
 import StoreImg2 from "../assets/shop-images/counter2.jpeg";
@@ -162,7 +166,7 @@ function RevealImg({
       className={`img-wrapper img-zoom${active ? " active" : ""} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
-      <img src={src} alt={alt} className={`w-full h-full object-cover ${imgClassName}`} />
+      <img src={src} alt={alt} loading="lazy" decoding="async" className={`w-full h-full object-cover ${imgClassName}`} />
     </div>
   );
 }
@@ -224,8 +228,10 @@ function CountUp({
 // ─────────────────────────────────────────────────────────────────────────────
 // Header
 // ─────────────────────────────────────────────────────────────────────────────
-function Header({ onNav }: { onNav: (id: string) => void }) {
-  const [scrolled, setScrolled] = useState(false);
+/** `solid` keeps the white bar on pages with no dark hero behind it. */
+function Header({ onNav, solid = false }: { onNav: (id: string) => void; solid?: boolean }) {
+  const [pastTop, setScrolled] = useState(false);
+  const scrolled = solid || pastTop;
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -235,6 +241,7 @@ function Header({ onNav }: { onNav: (id: string) => void }) {
   }, []);
 
   const links = [
+    { label: "Laptops", id: "laptops" },
     { label: "Store", id: "store" },
     { label: "Customers", id: "customers" },
     { label: "Services", id: "services" },
@@ -1064,35 +1071,12 @@ function InstagramReels() {
 // Testimonials
 // ─────────────────────────────────────────────────────────────────────────────
 function Testimonials() {
-  const reviews = [
-    {
-      name: "Arjun Menon",
-      loc: "Kozhikode",
-      rating: 5,
-      text: "Bought an iPhone 15 and the experience was flawless. Completely transparent, no hidden charges. The device was exactly as described.",
-      device: "iPhone 15",
-    },
-    {
-      name: "Sneha Nair",
-      loc: "Koduvally",
-      rating: 5,
-      text: "Got the best exchange value for my old phone. The team was honest and patient. Genuinely the most trustworthy phone shop I've visited.",
-      device: "Samsung S24",
-    },
-    {
-      name: "Rahul Krishnan",
-      loc: "Feroke",
-      rating: 5,
-      text: "They helped me pick the right phone within my budget without overselling. That kind of service is rare. I'll always come back here.",
-      device: "Redmi Note 13 Pro",
-    },
-    {
-      name: "Priya Thomas",
-      loc: "Tirur",
-      rating: 5,
-      text: "The Samsung S24 Ultra came in original packaging with all accessories. Best price in town, zero compromise on quality.",
-      device: "Samsung S24 Ultra",
-    },
+  // Real purchases, named with permission. Each person must approve their line before publishing.
+  const purchases = [
+    { name: "Shamil VK", text: "I bought my iPhone 13 Pro from Mr.Fone and I'm happy with my choice. Buying it was a good experience from start to finish. I'm satisfied with the phone, and I'd be glad to shop at Mr.Fone again.", device: "iPhone 13 Pro" },
+    { name: "Shahana Jahan", text: "My iPhone 17 Pro Max is from Mr.Fone, and I'm really satisfied with my purchase. I had a good experience buying it and I'm enjoying using the phone. I'm happy I chose Mr.Fone for it.", device: "iPhone 17 Pro Max" },
+    { name: "MHD Afnan", text: "I got my iPhone 14 Pro at Mr.Fone and it was a good experience. I'm pleased with the phone and happy with how the purchase went. Mr.Fone is a shop I'd be comfortable going back to.", device: "iPhone 14 Pro" },
+    { name: "Nihad Hasmi", text: "I picked up my iPhone 16 Pro from Mr.Fone and I'm satisfied with it. The purchase went well and I'm enjoying my new phone. I'm glad I bought it from Mr.Fone.", device: "iPhone 16 Pro" },
   ];
 
   return (
@@ -1112,7 +1096,7 @@ function Testimonials() {
                 marginBottom: 14,
               }}
             >
-              04 — What They Say
+              04 — Recent Purchases
             </span>
             <h2
               style={{
@@ -1124,13 +1108,13 @@ function Testimonials() {
                 lineHeight: 1.1,
               }}
             >
-              Customer Voices
+              Bought at Mr.Fone
             </h2>
           </div>
         </RevealUp>
 
         <div className="testi-grid">
-          {reviews.map((r, i) => (
+          {purchases.map((r, i) => (
             <RevealUp key={r.name} delay={i * 80}>
               <div
                 className="testi-card"
@@ -1140,9 +1124,9 @@ function Testimonials() {
                 }}
               >
                 {/* Stars */}
-                <div style={{ display: "flex", gap: 3, marginBottom: 20 }}>
+                <div role="img" aria-label="5 out of 5 stars" style={{ display: "flex", gap: 3, marginBottom: 20 }}>
                   {Array.from({ length: 5 }).map((_, j) => (
-                    <svg key={j} viewBox="0 0 16 16" fill={j < r.rating ? "#0a0a0a" : "#e4e4e7"} style={{ width: 14, height: 14 }}>
+                    <svg key={j} viewBox="0 0 16 16" fill="#0a0a0a" style={{ width: 14, height: 14 }}>
                       <path d="M8 1.5l1.66 3.36 3.71.54-2.68 2.61.63 3.7L8 9.77l-3.32 1.74.63-3.7-2.68-2.61 3.71-.54L8 1.5z" />
                     </svg>
                   ))}
@@ -1155,7 +1139,6 @@ function Testimonials() {
                     color: "#1a1a1a",
                     lineHeight: 1.75,
                     marginBottom: 28,
-                    fontWeight: 400,
                   }}
                 >
                   "{r.text}"
@@ -1175,31 +1158,7 @@ function Testimonials() {
                     >
                       {r.name}
                     </p>
-                    <p
-                      style={{
-                        fontSize: 11,
-                        color: "#a1a1aa",
-                        fontFamily: "'Inter', sans-serif",
-                        letterSpacing: "0.05em",
-                      }}
-                    >
-                      {r.loc}
-                    </p>
                   </div>
-                  <span
-                    style={{
-                      fontSize: 10,
-                      letterSpacing: "0.12em",
-                      textTransform: "uppercase",
-                      color: "#a1a1aa",
-                      fontFamily: "'Inter', sans-serif",
-                      fontWeight: 600,
-                      border: "1px solid #e4e4e7",
-                      padding: "4px 10px",
-                    }}
-                  >
-                    {r.device}
-                  </span>
                 </div>
               </div>
             </RevealUp>
@@ -2040,15 +1999,63 @@ function FloatingWA() {
 // Root App
 // ─────────────────────────────────────────────────────────────────────────────
 export default function App() {
+  const [hash, setHash] = useState(window.location.hash);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setHash(window.location.hash);
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  /** Section picked on a shop page, scrolled to once the home page is back. */
+  const pendingSection = useRef("");
+
+  useEffect(() => {
+    if (!pendingSection.current) return;
+    document.getElementById(pendingSection.current)?.scrollIntoView();
+    pendingSection.current = "";
+  }, [hash]);
+
   const scrollTo = (id: string) => {
+    if (id === "laptops") {
+      if (window.location.hash === OFFERS_HASH) window.scrollTo({ top: 0, behavior: "smooth" });
+      else window.location.hash = OFFERS_HASH;
+      return;
+    }
+    if (window.location.hash.startsWith(OFFERS_HASH)) {
+      pendingSection.current = id;
+      window.location.hash = "";
+      return;
+    }
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
+  if (hash === "#/admin" || hash.startsWith("#/admin/") || hash.startsWith("#/admin?")) {
+    return (
+      <Suspense fallback={null}>
+        <Admin />
+      </Suspense>
+    );
+  }
+  if (hash === OFFERS_HASH || hash.startsWith(`${OFFERS_HASH}/`)) {
+    return (
+      <div style={{ fontFamily: "'Inter', sans-serif" }}>
+        <Header onNav={scrollTo} solid />
+        <OffersPage laptopId={hash.slice(OFFERS_HASH.length + 1) || undefined} />
+      </div>
+    );
+  }
+
   return (
     <div style={{ fontFamily: "'Inter', sans-serif", background: "#ffffff", overflowX: "hidden" }}>
-      <Preloader />
+      {/* Preloader off: it held the page for 3.2s on every visit */}
+      {/* <Preloader /> */}
       <Header onNav={scrollTo} />
       <Hero onNav={scrollTo} />
+      <OfferBanner />
       <StoreGrid />
       <CustomersGallery />
       <InstagramReels />
@@ -2058,6 +2065,7 @@ export default function App() {
       <About />
       <Contact />
       <FloatingWA />
+      <OfferPopup />
     </div>
   );
 }
