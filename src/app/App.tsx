@@ -1960,7 +1960,8 @@ function FloatingWA() {
         zIndex: 100,
         display: "flex",
         alignItems: "center",
-        gap: 10,
+        // No gap while the label is hidden, or the icon sits left of centre.
+        gap: hovered ? 10 : 0,
         background: "#0a0a0a",
         color: "#ffffff",
         padding: hovered ? "12px 20px 12px 16px" : "12px 16px",
