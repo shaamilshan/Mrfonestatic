@@ -261,11 +261,21 @@
 
 /* Hero CTA buttons with stagger */
 .hero-cta {
-  display: flex;
+  /* two equal columns, as wide as the longer label needs */
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  width: max-content;
+  max-width: 100%;
   gap: 12px;
-  flex-wrap: wrap;
   animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
   opacity: 0;
+}
+
+.hero-cta > a { justify-content: center; }
+
+@media (max-width: 479px) {
+  .hero-cta { grid-auto-flow: row; width: min(100%, 260px); }
 }
 
 /* Hero stats with reveal */
