@@ -71,7 +71,7 @@ async function shrink(file: File) {
 }
 
 const FOUND_NAMES = {
-  title: "model", processor: "processor", graphics: "graphics", ram: "RAM", storage: "storage", display: "display", price: "price",
+  title: "model", processor: "processor", graphics: "graphics", ram: "RAM", storage: "storage", display: "display", price: "offer price", originalPrice: "actual price",
 } as const;
 
 /** Paste a listing or spec sheet and the form fills itself from it. */
@@ -94,8 +94,8 @@ function PasteDetails({ brands, onFill }: { brands: string[]; onFill: (found: Re
           <p>Paste a message or spec list to fill the form.</p>
         </div>
       </header>
-      <textarea rows={7} value={text} onChange={(e) => setText(e.target.value)} aria-label="Laptop details to read"
-        placeholder={"MODEL : HP OMNIBOOK X LAPTOP 16-CP0XXX\nPROCESSOR : Snapdragon X Next Gen (3.88 GHz)\nGRAPHICS : Qualcomm Adreno GPU\nRAM : 32GB\nSTORAGE : 512GB\nDISPLAY : 16 Inch\nPRICE : ₹80000"} />
+      <textarea rows={8} value={text} onChange={(e) => setText(e.target.value)} aria-label="Laptop details to read"
+        placeholder={"MODEL : HP OMNIBOOK X LAPTOP 16-CP0XXX\nPROCESSOR : Snapdragon X Next Gen (3.88 GHz)\nGRAPHICS : Qualcomm Adreno GPU\nRAM : 32GB\nSTORAGE : 512GB\nDISPLAY : 16 Inch\nACTUAL PRICE : ₹120000\nOFFER PRICE : ₹80000"} />
       <div>
         <button type="button" className="adm-btn adm-btn-primary" disabled={!text.trim()} onClick={fill}>Fill the form</button>
         <p role="status">{note}</p>
@@ -161,14 +161,13 @@ export function Editor({ initial, brands, onSaved, onDirty }: {
       document.getElementById(id)?.focus();
     };
     if (!draft.title.trim()) return stop("adm-name", "Add the model first.");
-    if (draft.status === "available" && !draft.price) return stop("adm-price", "Add a price, or set the status to Hidden.");
+    if (draft.status === "available" && !draft.price) return stop("adm-price", "Add an offer price, or set the status to Hidden.");
     setSaving(true);
     setError("");
     try {
-      // Brand isn't asked for: it comes from the model name. An older "original price" that no longer makes sense is dropped.
+      // Brand isn't asked for: it comes from the model name.
       const brand = readSpecs(draft.title, brands.map((b) => b.name), CONDITIONS).brand ?? draft.brand;
-      const originalPrice = Number(draft.originalPrice) < Number(draft.price) ? "" : draft.originalPrice;
-      await api(draft.id ? `/admin/products/${draft.id}` : "/admin/products", { method: draft.id ? "PUT" : "POST", body: { ...draft, brand, originalPrice } });
+      await api(draft.id ? `/admin/products/${draft.id}` : "/admin/products", { method: draft.id ? "PUT" : "POST", body: { ...draft, brand } });
       onDirty(false);
       onSaved();
     } catch (problem) {
@@ -178,6 +177,18 @@ export function Editor({ initial, brands, onSaved, onDirty }: {
   };
 
   const price = Number(draft.price);
+  const original = Number(draft.originalPrice);
+  const off = price && original > price ? Math.round((1 - price / original) * 100) : 0;
+
+  const money = (key: "price" | "originalPrice", label: string, id?: string) => (
+    <label>
+      {label}
+      <span className="adm-money">
+        <i>₹</i>
+        <input id={id} inputMode="numeric" placeholder="0" value={amount(draft[key])} onChange={(e) => set(key, e.target.value.replace(/\D/g, "").slice(0, 8))} />
+      </span>
+    </label>
+  );
 
   return (
     <form className="adm-editor" onSubmit={save} noValidate>
@@ -233,14 +244,16 @@ export function Editor({ initial, brands, onSaved, onDirty }: {
                   {picks && <Chips options={plain(picks)} value={draft[key] as string} onPick={(v) => set(key, v as never)} />}
                 </div>
               ))}
-              <label>
-                Price
-                <span className="adm-money">
-                  <i>₹</i>
-                  <input id="adm-price" inputMode="numeric" placeholder="0" value={amount(draft.price)} onChange={(e) => set("price", e.target.value.replace(/\D/g, "").slice(0, 8))} />
-                </span>
-              </label>
             </div>
+            <div className="adm-fields">
+              {money("originalPrice", "Actual price")}
+              {money("price", "Offer price", "adm-price")}
+            </div>
+            <p className={off ? "adm-off" : "adm-hint"}>
+              {off ? `Customers see ${off}% off and save ₹${amount(String(original - price))}.`
+                : original && original < price ? "The actual price is lower than the offer price."
+                : "Add the actual price to show the offer."}
+            </p>
           </Step>
         </div>
 
@@ -261,6 +274,7 @@ export function Editor({ initial, brands, onSaved, onDirty }: {
             <small>{[draft.ram, draft.storage, draft.display].filter(Boolean).join(" · ") || "Details appear here"}</small>
             <p>
               <b>{price ? `₹${amount(draft.price)}` : "₹—"}</b>
+              {off > 0 && <><s>₹{amount(draft.originalPrice)}</s><em>{off}% off</em></>}
             </p>
           </section>
         </aside>

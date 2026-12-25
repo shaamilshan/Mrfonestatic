@@ -95,8 +95,8 @@ export function readSpecs(text: string, brands: string[], conditions: string[]):
     return Number(digits) >= 1000 && Number(digits) < 10_000_000 ? digits : "";
   };
   const MONEY = String.raw`(?:₹|rs\.?|inr)?\s*(\d[\d,]*(?:\.\d+)?\s*k?)\b`;
-  const was = amount(all.match(new RegExp(`(?:mrp|original(?: price)?|new price|was)\\s*[:=\\-]?\\s*${MONEY}`, "i"))?.[1]);
-  const said = amount(all.match(new RegExp(`(?:offer(?: price)?|selling price|sale price|our price|(?<!original |new )price|now|only)\\s*[:=\\-]?\\s*${MONEY}`, "i"))?.[1]);
+  const was = amount(all.match(new RegExp(`(?:mrp|actual(?: price)?|original(?: price)?|new price|was)\\s*[:=\\-]?\\s*${MONEY}`, "i"))?.[1]);
+  const said = amount(all.match(new RegExp(`(?:offer(?: price)?|selling price|sale price|our price|(?<!actual |original |new )price|now|only)\\s*[:=\\-]?\\s*${MONEY}`, "i"))?.[1]);
   const marked = [...all.matchAll(/(?:₹|\brs\.?|\binr)\s*(\d[\d,]*(?:\.\d+)?\s*k?)\b|\b(\d[\d,]{3,})\s*\/-|\b(\d{2,3}(?:\.\d)?k)\b(?!\s*(?:display|screen|oled))/gi)]
     .map((m) => amount(m[1] ?? m[2] ?? m[3]))
     .filter((value) => value && value !== was)
