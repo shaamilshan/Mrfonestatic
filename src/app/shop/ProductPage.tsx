@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, enquiryLink, type Category, type Laptop } from "./api";
 import { Price } from "./Listing";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import "./shop.css";
 
 export function ProductPage({ id }: { id: string }) {
@@ -82,6 +83,7 @@ export function ProductPage({ id }: { id: string }) {
             <span className="shop-button shop-button-off">Sold out</span>
           ) : (
             <a className="shop-button" href={enquiryLink(laptop)} target="_blank" rel="noreferrer">
+              <WhatsAppIcon />
               Enquire on WhatsApp
             </a>
           )}

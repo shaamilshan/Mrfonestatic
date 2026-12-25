@@ -21,7 +21,7 @@ const LABEL = "Massive discount sale on laptops, 26 to 31 December. See the offe
 const bannerArt = (
   <picture>
     <source media="(min-width: 640px)" srcSet={bannerWide} width={2400} height={625} />
-    <img src={salePost} alt="" width={1080} height={1350} className="block w-full h-auto sm:h-[clamp(290px,26vw,520px)] sm:object-cover" />
+    <img src={salePost} alt="" width={1080} height={1350} className="block w-full aspect-square object-cover object-top sm:aspect-auto sm:h-[clamp(240px,18vw,320px)] sm:object-cover sm:object-bottom lg:object-contain" style={{ background: BRAND_YELLOW }} />
   </picture>
 );
 

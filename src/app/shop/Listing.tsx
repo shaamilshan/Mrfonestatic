@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { api, discount, enquiryLink, rupees, type Category, type Laptop } from "./api";
 import { Dropdown } from "./Dropdown";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import "./shop.css";
 
 export function Price({ laptop }: { laptop: Laptop }) {
@@ -24,26 +25,31 @@ function Card({ laptop }: { laptop: Laptop }) {
     <li className="shop-card">
       <a href={href} className="shop-photo">
         {laptop.images[0] && <img src={laptop.images[0].url} alt={laptop.title} loading="lazy" decoding="async" />}
-        {laptop.status === "sold" && <span className="shop-badge">Sold</span>}
+        {laptop.status === "sold" ? (
+          <span className="shop-badge">Sold</span>
+        ) : (
+          laptop.condition && <span className="shop-condition">{laptop.condition}</span>
+        )}
       </a>
       <div className="shop-body">
         <h3>
           <a href={href}>{laptop.title}</a>
         </h3>
         <p className="shop-meta">{[laptop.processor, laptop.graphics].filter(Boolean).join(" · ")}</p>
-        <ul className="shop-chips">
-          {[laptop.ram && `${laptop.ram} RAM`, laptop.storage, laptop.display, laptop.condition]
-            .filter(Boolean)
-            .map((chip) => (
-              <li key={chip}>{chip}</li>
-            ))}
-        </ul>
+        {/* One fact group per line, so nothing wraps mid-phrase and cards stay level. */}
+        <div className="shop-specline">
+          <p>{[laptop.ram && `${laptop.ram} RAM`, laptop.storage].filter(Boolean).join(" · ")}</p>
+          <p>{laptop.display}</p>
+        </div>
         <Price laptop={laptop} />
         {laptop.status === "sold" ? (
           <span className="shop-button shop-button-off">Sold out</span>
         ) : (
           <a className="shop-button" href={enquiryLink(laptop)} target="_blank" rel="noreferrer">
-            Enquire on WhatsApp
+            <WhatsAppIcon />
+            <span>
+              Enquire<span className="shop-wide"> on WhatsApp</span>
+            </span>
           </a>
         )}
       </div>
@@ -89,6 +95,7 @@ export function Listing() {
       <div className="shop-empty">
         <p>We couldn't load the laptops right now.</p>
         <a className="shop-button" href="https://wa.me/919562452000" target="_blank" rel="noreferrer">
+          <WhatsAppIcon />
           Ask us on WhatsApp
         </a>
       </div>

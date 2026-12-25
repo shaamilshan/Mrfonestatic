@@ -19,19 +19,24 @@
 .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
 .shop-card { display: flex; flex-direction: column; background: #fff; border: 1px solid #ececef; border-radius: 16px; overflow: hidden; }
 .shop-photo { position: relative; display: block; aspect-ratio: 4 / 5; background: #f4f4f5; }
-.shop-photo img { width: 100%; height: 100%; object-fit: cover; }
+.shop-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .shop-badge { position: absolute; top: 12px; left: 12px; background: #0a0a0a; color: #fff; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 5px 10px; border-radius: 100px; }
 .shop-body { display: flex; flex-direction: column; gap: 10px; padding: 16px; flex: 1; }
 .shop-body h3 { font-size: 17px; font-weight: 700; }
-.shop-body h3 a { color: inherit; text-decoration: none; }
+.shop-body h3 a { color: inherit; text-decoration: none; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .shop-meta { font-size: 12.5px; color: #71717a; margin: 0; }
-.shop-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.shop-chips li { background: #f4f4f5; border-radius: 6px; font-size: 12px; font-weight: 500; padding: 4px 8px; }
+.shop-specline { font-size: 13px; line-height: 1.6; color: #52525b; }
+.shop-specline p { margin: 0; min-height: 1.6em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shop-condition { position: absolute; left: 8px; bottom: 8px; background: #fff; color: #0a0a0a; font-size: 11px; font-weight: 600; padding: 4px 8px; }
+/* Price on top, saving underneath; the space is kept without a saving so buttons line up. */
+.shop-card .shop-price { align-content: flex-start; row-gap: 0; min-height: 50px; }
+.shop-card .shop-price strong { flex-basis: 100%; line-height: 1.35; }
 .shop-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: auto 0 0; }
 .shop-price strong { font-size: 22px; font-weight: 800; }
 .shop-price s { color: #a1a1aa; font-size: 14px; }
 .shop-price em { color: #15803d; font-size: 13px; font-weight: 700; font-style: normal; }
-.shop-button { display: inline-block; text-align: center; background: #0a0a0a; color: #fff; border: 0; border-radius: 100px; padding: 12px 22px; font-size: 13.5px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.shop-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-align: center; background: #0a0a0a; color: #fff; border: 0; border-radius: 100px; padding: 12px 22px; font-size: 13.5px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.shop-wa { width: 16px; height: 16px; flex-shrink: 0; }
 .shop-button:disabled { opacity: 0.5; cursor: default; }
 .shop-button-off { background: #e4e4e7; color: #52525b; cursor: default; }
 .shop-empty { text-align: center; padding: 64px 16px; color: #52525b; }
@@ -56,14 +61,20 @@
 .shop-specs dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
 @media (max-width: 767px) {
   .shop-split { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .shop-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-  .shop-grid .shop-body { padding: 10px; gap: 8px; }
-  .shop-grid .shop-body h3 { font-size: 14px; }
-  .shop-grid .shop-meta { display: none; }
-  .shop-grid .shop-chips li { font-size: 11px; padding: 3px 6px; }
-  .shop-grid .shop-price strong { font-size: 17px; }
-  .shop-grid .shop-button { padding: 10px 6px; font-size: 11.5px; }
   .shop-controls { width: 100%; }
   .shop-specs > div { grid-template-columns: 110px 1fr; }
 }
 
+/* Phones: two cards per row, so only the essentials and short labels. */
+@media (max-width: 639px) {
+  .shop-main { padding-left: 12px; padding-right: 12px; }
+  .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .shop-grid .shop-body { padding: 12px; gap: 6px; }
+  .shop-grid .shop-body h3 { font-size: 14px; line-height: 1.35; }
+  .shop-grid .shop-meta, .shop-grid .shop-wide { display: none; }
+  .shop-grid .shop-specline { font-size: 12px; }
+  .shop-grid .shop-price { column-gap: 6px; min-height: 44px; margin-top: auto; padding-top: 4px; }
+  .shop-grid .shop-price strong { font-size: 18px; }
+  .shop-grid .shop-price s, .shop-grid .shop-price em { font-size: 12px; }
+  .shop-grid .shop-button { padding: 11px 6px; font-size: 13px; margin-top: 6px; }
+}

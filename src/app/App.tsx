@@ -1560,6 +1560,86 @@ function About() {
 // ─────────────────────────────────────────────────────────────────────────────
 // Contact
 // ─────────────────────────────────────────────────────────────────────────────
+/** The strip at the bottom of the home page and the shop pages. */
+function SiteFooter({ onNav }: { onNav: (id: string) => void }) {
+  return (
+    <div
+      style={{
+        borderTop: "1px solid #1a1a1a",
+        padding: "28px 32px",
+        maxWidth: 1280,
+        margin: "0 auto",
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        flexWrap: "wrap",
+        gap: 16,
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+        <div
+          style={{
+            width: 96,
+            height: 96,
+            background: "transparent",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            borderRadius: 9,
+            overflow: "hidden",
+          }}
+        >
+          <img
+            src={LogoImg}
+            alt="MrFone logo"
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "contain",
+              filter: "invert(1) brightness(1.2)",
+            }}
+          />
+        </div>
+      </div>
+      <p
+        style={{
+          fontSize: 11,
+          color: "#3f3f46",
+          fontFamily: "'Inter', sans-serif",
+        }}
+      >
+        © {new Date().getFullYear()} MrFone · Koduvally, Kerala
+      </p>
+      <div style={{ display: "flex", gap: 24 }}>
+        {["Store", "Services", "About", "Contact"].map((l) => (
+          <button
+            key={l}
+            style={{
+              background: "none",
+              border: "none",
+              fontSize: 11,
+              letterSpacing: "0.1em",
+              textTransform: "uppercase",
+              color: "#52525b",
+              fontFamily: "'Inter', sans-serif",
+              cursor: "pointer",
+              fontWeight: 500,
+              transition: "color 0.2s",
+            }}
+            onClick={() => {
+              onNav(l.toLowerCase());
+            }}
+            onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "#ffffff")}
+            onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "#52525b")}
+          >
+            {l}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Contact() {
   return (
     <section id="contact" style={{ background: "#0a0a0a", padding: "96px 0 0" }}>
@@ -1861,82 +1941,8 @@ function Contact() {
         </div>
       </div>
 
-      {/* Footer strip */}
-      <div
-        style={{
-          marginTop: 64,
-          borderTop: "1px solid #1a1a1a",
-          padding: "28px 32px",
-          maxWidth: 1280,
-          margin: "64px auto 0",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: 16,
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <div
-            style={{
-              width: 96,
-              height: 96,
-              background: "transparent",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: 9,
-              overflow: "hidden",
-            }}
-          >
-            <img
-              src={LogoImg}
-              alt="MrFone logo"
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "contain",
-                filter: "invert(1) brightness(1.2)",
-              }}
-            />
-          </div>
-        </div>
-        <p
-          style={{
-            fontSize: 11,
-            color: "#3f3f46",
-            fontFamily: "'Inter', sans-serif",
-          }}
-        >
-          © {new Date().getFullYear()} MrFone · Koduvally, Kerala
-        </p>
-        <div style={{ display: "flex", gap: 24 }}>
-          {["Store", "Services", "About", "Contact"].map((l) => (
-            <button
-              key={l}
-              style={{
-                background: "none",
-                border: "none",
-                fontSize: 11,
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
-                color: "#52525b",
-                fontFamily: "'Inter', sans-serif",
-                cursor: "pointer",
-                fontWeight: 500,
-                transition: "color 0.2s",
-              }}
-              onClick={() => {
-                document.getElementById(l.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
-              }}
-              onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "#ffffff")}
-              onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "#52525b")}
-            >
-              {l}
-            </button>
-          ))}
-        </div>
-      </div>
+      <div style={{ height: 64 }} />
+      <SiteFooter onNav={(id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })} />
     </section>
   );
 }
@@ -2046,6 +2052,9 @@ export default function App() {
       <div style={{ fontFamily: "'Inter', sans-serif" }}>
         <Header onNav={scrollTo} solid />
         <OffersPage laptopId={hash.slice(OFFERS_HASH.length + 1) || undefined} />
+        <footer style={{ background: "#0a0a0a" }}>
+          <SiteFooter onNav={scrollTo} />
+        </footer>
       </div>
     );
   }
